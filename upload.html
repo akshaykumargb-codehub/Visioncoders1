@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Upload Handwritten Notes</h2>
+
+    <!-- Course -->
+<select id="course" onchange="updateSubjects()">
+  <option value="">Select Course</option>
+  <option value="BCA">BCA</option>
+  <option value="MCA">MCA</option>
+</select>
+
+<!-- Semester -->
+<select id="semester" onchange="updateSubjects()">
+  <option value="">Select Semester</option>
+  <option value="1">Semester 1</option>
+  <option value="2">Semester 2</option>
+  <option value="3">Semester 3</option>
+  <option value="4">Semester 4</option>
+  <option value="5">Semester 5</option>
+  <option value="6">Semester 6</option>
+</select>
+
+<!-- Subject -->
+<select id="subject">
+  <option value="">Select Subject</option>
+</select>
+    <select>
+      <option>Select Course</option>
+      <option>BCA</option>
+      <option>MCA</option>
+    </select>
+
+    <select>
+      <option>Select Semester</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+      <option>6</option>
+    </select>
+
+    <input type="number" placeholder="Set Price (₹)">
+    <input type="file">
+
+    <button>Upload & Publish</button>
+
+    <button onclick="window.location.href='dashboard.html'">
+      Back
+    </button>
+  </div>
+<script>
+function updateSubjects() {
+
+  const course = document.getElementById("course").value;
+  const semester = document.getElementById("semester").value;
+  const subject = document.getElementById("subject");
+
+  subject.innerHTML = `<option value="">Select Subject</option>`;
+
+  if (course === "BCA") {
+
+    if (semester === "1") {
+      addSubjects([
+        "Programming in C",
+        "Mathematics I",
+        "Digital Fundamentals",
+        "Computer Fundamentals",
+        "Communication Skills",
+        "Environmental Studies",
+        "Lab - C Programming"
+      ]);
+    }
+
+    if (semester === "2") {
+      addSubjects([
+        "Data Structures",
+        "Mathematics II",
+        "Operating System",
+        "Financial Accounting",
+        "Web Technology",
+        "Organizational Behavior",
+        "Lab - Data Structures"
+      ]);
+    }
+
+    if (semester === "3") {
+      addSubjects([
+        "Database Management System",
+        "Java Programming",
+        "Computer Networks",
+        "Software Engineering",
+        "Probability & Statistics",
+        "Cyber Law",
+        "Lab - DBMS"
+      ]);
+    }
+
+    if (semester === "4") {
+      addSubjects([
+        "Python Programming",
+        "Cloud Computing",
+        "Artificial Intelligence",
+        "Computer Graphics",
+        "Mobile Application Development",
+        "Research Methodology",
+        "Lab - Python"
+      ]);
+    }
+
+    if (semester === "5") {
+      addSubjects([
+        "Machine Learning",
+        "Cyber Security",
+        "Big Data Analytics",
+        "Internet of Things",
+        "Data Mining",
+        "Project Phase I",
+        "Seminar"
+      ]);
+    }
+
+    if (semester === "6") {
+      addSubjects([
+        "Deep Learning",
+        "Blockchain Technology",
+        "DevOps",
+        "Advanced Web Development",
+        "Project Phase II",
+        "Internship",
+        "Comprehensive Viva"
+      ]);
+    }
+  }
+
+  if (course === "MCA") {
+
+    if (semester === "1") {
+      addSubjects([
+        "Advanced Programming",
+        "Mathematical Foundations",
+        "Computer Organization",
+        "Database Systems",
+        "Operating System",
+        "Communication Skills",
+        "Lab - Programming"
+      ]);
+    }
+
+    if (semester === "2") {
+      addSubjects([
+        "Software Engineering",
+        "Data Structures Advanced",
+        "Computer Networks",
+        "Web Technologies",
+        "Cloud Computing",
+        "Cyber Security Basics",
+        "Lab - Web Tech"
+      ]);
+    }
+
+    if (semester === "3") {
+      addSubjects([
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Big Data",
+        "Mobile Computing",
+        "Data Analytics",
+        "Research Methodology",
+        "Lab - ML"
+      ]);
+    }
+
+    if (semester === "4") {
+      addSubjects([
+        "Deep Learning",
+        "Blockchain",
+        "DevOps",
+        "Advanced Cloud",
+        "Major Project",
+        "Internship",
+        "Viva"
+      ]);
+    }
+  }
+}
+
+function addSubjects(subjectArray) {
+  const subject = document.getElementById("subject");
+  subjectArray.forEach(sub => {
+    subject.innerHTML += `<option>${sub}</option>`;
+  });
+}
+</script>
+</body>
+</html>
+<!-- Course -->
+<select id="course" onchange="updateFields()">
+  <option value="">Select Course</option>
+  <option value="BCA">BCA</option>
+  <option value="MCA">MCA</option>
+</select>
+
+<!-- Specialization (Only for BCA) -->
+<select id="specialization" style="display:none;">
+  <option value="">Select Specialization</option>
+</select>
+
+<!-- Subject -->
+<select id="subject">
+  <option value="">Select Subject</option>
+</select>
+
+
+<script>
+function updateFields() {
+
+  const course = document.getElementById("course").value;
+  const specialization = document.getElementById("specialization");
+  const subject = document.getElementById("subject");
+
+  specialization.innerHTML = "";
+  subject.innerHTML = "";
+
+  if (course === "BCA") {
+
+    specialization.style.display = "block";
+
+    specialization.innerHTML += `<option value="">Select Specialization</option>`;
+    specialization.innerHTML += `<option>Data Science</option>`;
+    specialization.innerHTML += `<option>AI & ML</option>`;
+    specialization.innerHTML += `<option>Cloud Computing</option>`;
+    specialization.innerHTML += `<option>Cyber Security</option>`;
+    specialization.innerHTML += `<option>General</option>`;
+
+    subject.innerHTML += `<option value="">Select Subject</option>`;
+    subject.innerHTML += `<option>Programming in C</option>`;
+    subject.innerHTML += `<option>Data Structures</option>`;
+    subject.innerHTML += `<option>Database Management System</option>`;
+    subject.innerHTML += `<option>Operating System</option>`;
+    subject.innerHTML += `<option>Computer Networks</option>`;
+    subject.innerHTML += `<option>Web Development</option>`;
+
+  }
+
+  else if (course === "MCA") {
+
+    specialization.style.display = "none";
+
+    subject.innerHTML += `<option value="">Select Subject</option>`;
+    subject.innerHTML += `<option>Advanced Java</option>`;
+    subject.innerHTML += `<option>Software Engineering</option>`;
+    subject.innerHTML += `<option>Machine Learning</option>`;
+    subject.innerHTML += `<option>Cloud Architecture</option>`;
+    subject.innerHTML += `<option>Cyber Security Advanced</option>`;
+    subject.innerHTML += `<option>Big Data Analytics</option>`;
+  }
+}
+</script>
